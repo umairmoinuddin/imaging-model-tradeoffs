@@ -1,5 +1,6 @@
 """Rebuild the offline explorer and Snowflake query from aggregate research data."""
 
+import base64
 import csv
 import math
 import json
@@ -64,9 +65,16 @@ def rows():
 
 
 def render(data):
+    samples = {
+        name: base64.b64encode(
+            (ROOT / "images" / f"{name}-test-0.png").read_bytes()
+        ).decode("ascii")
+        for name in ("breastmnist", "pneumoniamnist")
+    }
     return (
         (ROOT / "template.html")
         .read_text()
+        .replace("/*IMAGES*/", json.dumps(samples))
         .replace("/*DATA*/", json.dumps(data, allow_nan=False).replace("<", "\\u003c"))
     )
 

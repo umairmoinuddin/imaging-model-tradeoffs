@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>Imaging model trade-offs</title>
 <style>
 body{margin:5vw auto;max-width:1080px;background:#081928;color:#e7f2ff;font:17px/1.55 system-ui;padding:0 4%}h1{font-size:clamp(30px,5vw,55px);line-height:1.05;margin:16px 0}b,output{color:#5ce5cf}label{display:inline-grid;gap:6px;margin:12px 24px 12px 0}input,select{font:inherit;accent-color:#5ce5cf;background:#16344e;color:white;padding:7px;border:0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:12px 9px;border-bottom:1px solid #35506a;text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{color:#92b5d9}div{overflow:auto}p{max-width:850px}small{color:#aac2d9}
@@ -11,6 +11,10 @@ body{margin:5vw auto;max-width:1080px;background:#081928;color:#e7f2ff;font:17px
 <label>Dataset<select id="ds"><option value="pneumoniamnist">Chest X-ray</option><option value="breastmnist">Breast ultrasound</option></select></label>
 <label>p95 ceiling <output id="cap"></output><input id="limit" type="range" min="0.1" max="1" step="0.01" value="0.35"></label>
 <label>Assumed USD per CPU hour<input id="price" type="number" min="0" step="0.01" value="1"></label>
+<figure style="display:flex;align-items:center;gap:20px;margin:18px 0;flex-wrap:wrap">
+<img id="sample" width="160" height="160" alt="">
+<figcaption style="max-width:510px"><b id="description"></b><br>Test image 0, enlarged from 64 × 64. The table below reports aggregate results, not an individual prediction.<br>
+<small><a style="color:inherit" href="https://zenodo.org/records/10519652">MedMNIST · Yang et al.</a> / Kermany et al. and Al-Dhabyani et al. · <a style="color:inherit" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small></figcaption></figure>
 <p id="count" aria-live="polite"></p>
 <div><table><thead><tr><th>Model</th><th>AUROC</th><th>p95 ms</th><th>Cal. Brier</th><th>Parameters</th><th>USD / 1M</th><th>Within cap</th><th>External check</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p>◆ marks a Pareto-efficient model across mean AUROC, p95, calibrated Brier score and parameter count. Lower Brier is better. Small differences can reflect sampling noise.</p>
@@ -18,9 +22,16 @@ body{margin:5vw auto;max-width:1080px;background:#081928;color:#e7f2ff;font:17px
 <small>Illustrative compute only. Mean milliseconds × 1,000,000 ÷ 3,600,000 × hourly rate. Excludes startup, I/O, idle time, concurrency and billing minimums. No network calls. No model has clinical clearance from this experiment.</small>
 </main>
 <script>
+const images=/*IMAGES*/;
 const data=/*DATA*/;
 const el=id=>document.getElementById(id);
 function update(){
+ const ds=el('ds').value;
+ if(el('sample').dataset.source!==ds){
+  el('sample').src='data:image/png;base64,'+images[ds];
+  el('sample').dataset.source=ds;
+  el('description').textContent=el('sample').alt=ds==='breastmnist'?'BreastMNIST · Breast ultrasound':'PneumoniaMNIST · Chest X-ray';
+ }
  const items=data.filter(r=>r.dataset===el('ds').value).sort((a,b)=>b.auc-a.auc);
  const limit=+el('limit').value, price=Math.max(0,+el('price').value);
  el('cap').textContent=limit.toFixed(2)+' ms';

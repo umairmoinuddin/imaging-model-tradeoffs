@@ -2,6 +2,15 @@
 
 Which model would I investigate next if I had 0.35 ms for a CPU forward pass? On this machine the chest X-ray CNN had the highest mean AUROC, but its 95th-percentile runtime exceeded that budget. Three alternatives fit. None has enough evidence here for clinical use.
 
+| Chest X-ray · PneumoniaMNIST | Breast ultrasound · BreastMNIST |
+|:---:|:---:|
+| <img src="images/pneumoniamnist-test-0.png" width="246" alt="Chest radiograph from PneumoniaMNIST"> | <img src="images/breastmnist-test-0.png" width="246" alt="Breast ultrasound from BreastMNIST"> |
+| CNN AUROC · 0.960 internal → 0.571 external | CNN AUROC · 0.835 internal → 0.661 external |
+
+Both images are test example 0 from the respective 64 × 64 [MedMNIST archives](https://zenodo.org/records/10519652), enlarged for display. The scores summarize whole cohorts for the seed-42 CNN. They are not predictions for these images. Research use only.
+
+Images by [Yang et al.](https://doi.org/10.1038/s41597-022-01721-8) from [Kermany et al.](https://doi.org/10.1016/j.cell.2018.02.010) and [Al-Dhabyani et al.](https://doi.org/10.1016/j.dib.2019.104863) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Archive metadata](https://github.com/MedMNIST/MedMNIST/blob/main/medmnist/info.py). Lossless PNG export without enhancement.
+
 ![Mean AUROC against p95 inference time for four chest X-ray classifiers](preview.png)
 
 **[Download the offline explorer](https://github.com/umairmoinuddin/imaging-model-tradeoffs/raw/refs/heads/main/explorer.html)** and open it locally. Change the dataset, latency ceiling and hypothetical hourly CPU price. The chart and explorer use aggregate measurements. No uploads or external service calls.
@@ -21,7 +30,7 @@ I reused the architecture definitions, trained weights, dataset loader and prior
 - **Calibration and customization.** Validation-fitted calibration reduced chest CNN Brier loss from 0.130 to 0.106 but increased Dense loss from 0.085 to 0.114. Lower is better. Re-evaluate calibration after changing the target population.
 - **Cost and speed.** The explorer uses mean elapsed time for illustrative serial CPU cost. The p95 limit is a separate constraint. Neither predicts a cloud bill.
 - **External evidence.** The seed-42 chest CNN scored 0.960 internally and 0.571 externally. The ultrasound CNN fell from 0.835 to 0.661. The external cohorts differ in population, evaluation unit or label definition. Do not extrapolate those results to other architectures.
-- **Privacy and deployment.** This repository includes aggregate model results and CPU timings. No scans, trained weights or patient identifiers are included. Before considering deployment, require independent target-site testing, patient-level separation, subgroup review and operational load testing.
+- **Privacy and deployment.** This repository includes aggregate model results and CPU timings. It includes only two public MedMNIST example images. External scans, trained weights and patient identifiers are excluded. Before considering deployment, require independent target-site testing, patient-level separation, subgroup review and operational load testing.
 
 ## Reproduce
 
