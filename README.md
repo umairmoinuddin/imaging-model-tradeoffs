@@ -1,5 +1,7 @@
 # Choosing an imaging model under a latency budget
 
+[![Three models fit a 0.35 ms budget. CNN 0.428 ms, Dense 0.343 ms, Residual 0.274 ms, MBConv 0.265 ms. The CNN has the highest mean AUROC but misses the cutoff. Research only.](story.png)](https://umairmoinuddin.github.io/imaging-model-tradeoffs/)
+
 [Explore model latency and quality](https://umairmoinuddin.github.io/imaging-model-tradeoffs/) · [Project walkthroughs](https://github.com/umairmoinuddin/umairmoinuddin/blob/main/PROJECTS.md)
 
 **Model evaluation · Inference benchmarking · Latency budgets**
