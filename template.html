@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Imaging model trade-offs</title>
+<style>
+body{margin:5vw auto;max-width:1080px;background:#081928;color:#e7f2ff;font:17px/1.55 system-ui;padding:0 4%}h1{font-size:clamp(30px,5vw,55px);line-height:1.05;margin:16px 0}b,output{color:#5ce5cf}label{display:inline-grid;gap:6px;margin:12px 24px 12px 0}input,select{font:inherit;accent-color:#5ce5cf;background:#16344e;color:white;padding:7px;border:0}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:12px 9px;border-bottom:1px solid #35506a;text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}th{color:#92b5d9}div{overflow:auto}p{max-width:850px}small{color:#aac2d9}
+</style>
+<main><b>RESEARCH ONLY   /   LOCAL CPU</b>
+<h1>Which models fit your budget?</h1>
+<p>Explore eight model and dataset combinations. Each row pairs three-seed mean AUROC with 500 batch-one inference timings from one checkpoint.</p>
+<label>Dataset<select id="ds"><option value="pneumoniamnist">Chest X-ray</option><option value="breastmnist">Breast ultrasound</option></select></label>
+<label>p95 ceiling <output id="cap"></output><input id="limit" type="range" min="0.1" max="1" step="0.01" value="0.35"></label>
+<label>Assumed USD per CPU hour<input id="price" type="number" min="0" step="0.01" value="1"></label>
+<p id="count" aria-live="polite"></p>
+<div><table><thead><tr><th>Model</th><th>AUROC</th><th>p95 ms</th><th>Cal. Brier</th><th>Parameters</th><th>USD / 1M</th><th>Within cap</th><th>External check</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>◆ marks a Pareto-efficient model across mean AUROC, p95, calibrated Brier score and parameter count. Lower Brier is better. Small differences can reflect sampling noise.</p>
+<p id="uncertainty"></p>
+<small>Illustrative compute only. Mean milliseconds × 1,000,000 ÷ 3,600,000 × hourly rate. Excludes startup, I/O, idle time, concurrency and billing minimums. No network calls. No model has clinical clearance from this experiment.</small>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+function update(){
+ const items=data.filter(r=>r.dataset===el('ds').value).sort((a,b)=>b.auc-a.auc);
+ const limit=+el('limit').value, price=Math.max(0,+el('price').value);
+ el('cap').textContent=limit.toFixed(2)+' ms';
+ el('count').textContent=items.filter(r=>r.p95<=limit).length+' of 4 fit the latency ceiling. All require additional validation.';
+ const table=el('rows');table.replaceChildren();
+ for(const r of items){
+ const tr=table.insertRow();
+ for(const v of [(r.frontier?'◆ ':'')+r.model,r.auc.toFixed(3),r.p95.toFixed(3),r.cal_brier.toFixed(3),r.parameters,(r.mean*price/3.6).toFixed(3),r.p95<=limit?'Yes':'No',r.evidence])tr.insertCell().textContent=v;
+ }
+ const best=items[0];
+ el('uncertainty').textContent='Highest mean AUROC: '+best.model+'. Paired 95% bootstrap interval for its difference from logistic regression: '+best.lo.toFixed(3)+' to '+best.hi.toFixed(3)+'. '+(best.lo<=0&&best.hi>=0?'The interval includes zero.':'The interval excludes zero.');
+}
+document.querySelectorAll('input,select').forEach(x=>x.oninput=update);update();
+</script></html>

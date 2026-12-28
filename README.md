@@ -1,0 +1,43 @@
+# Choosing an imaging model under a latency budget
+
+Which model would I investigate next if I had 0.35 ms for a CPU forward pass? On this machine the chest X-ray CNN had the highest mean AUROC, but its 95th-percentile runtime exceeded that budget. Three alternatives fit. None has enough evidence here for clinical use.
+
+![Mean AUROC against p95 inference time for four chest X-ray classifiers](preview.png)
+
+**[Download the offline explorer](https://github.com/umairmoinuddin/imaging-model-tradeoffs/raw/refs/heads/main/explorer.html)** and open it locally. Change the dataset, latency ceiling and hypothetical hourly CPU price. The chart and explorer use aggregate measurements. No uploads or external service calls.
+
+## What I measured
+
+I reused the architecture definitions, trained weights, dataset loader and prior three-seed results from [my medical imaging benchmark](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark/tree/00e43befa95fce4129e2d76a3f7664f652509157). For each task, I timed the four seed-42 checkpoints in randomized order on one CPU thread, with batch size one. I excluded 50 warmups per model and saved 500 observations per combination. Input images were preloaded. Latencies exclude loading, preprocessing, network traffic and queuing. They measure the local machine, not Snowflake serving performance.
+
+| Chest X-ray model | Mean AUROC | p95 ms | Parameters | Calibrated Brier |
+| --- | ---: | ---: | ---: | ---: |
+| CNN | 0.965 | 0.428 | 41,013 | 0.106 |
+| Residual | 0.961 | 0.274 | 32,037 | 0.127 |
+| Dense | 0.962 | 0.343 | 25,957 | 0.114 |
+| MBConv | 0.961 | 0.265 | 17,949 | 0.119 |
+
+- **Quality and uncertainty.** The explorer uses paired bootstrap intervals for AUROC differences against logistic regression. The ultrasound Dense model led on mean AUROC, but its interval includes zero. These are image-level comparisons on a fixed split. Patient independence is unverified.
+- **Calibration and customization.** Validation-fitted calibration reduced chest CNN Brier loss from 0.130 to 0.106 but increased Dense loss from 0.085 to 0.114. Lower is better. Re-evaluate calibration after changing the target population.
+- **Cost and speed.** The explorer uses mean elapsed time for illustrative serial CPU cost. The p95 limit is a separate constraint. Neither predicts a cloud bill.
+- **External evidence.** The seed-42 chest CNN scored 0.960 internally and 0.571 externally. The ultrasound CNN fell from 0.835 to 0.661. The external cohorts differ in population, evaluation unit or label definition. Do not extrapolate those results to other architectures.
+- **Privacy and deployment.** This repository includes aggregate model results and CPU timings. No scans, trained weights or patient identifiers are included. Before considering deployment, require independent target-site testing, patient-level separation, subgroup review and operational load testing.
+
+## Reproduce
+
+Python 3.10+ suffices to rebuild the explorer and [Snowflake-compatible worksheet](compare.sql). Run the single SELECT in a sandbox warehouse to inspect the eight aggregate results. Compute may incur charges.
+
+    python compare.py
+    python -m unittest -v
+
+For new CPU timings, follow the linked benchmark's screened training instructions first. From this folder use the benchmark's Python environment and trusted local checkout.
+
+    python measure.py ../medical-imaging-inference-benchmark ../medical-imaging-inference-benchmark/runs/screened > new-cpu.json
+
+Keep new measurements separate until you verify dataset, weights and software versions and refresh the associated quality reports. Timing order uses a fixed seed. Runtime is machine-dependent.
+
+[Performance and confidence intervals](performance.csv) · [Timing samples and checkpoint hashes](cpu.json) · [External comparisons](external.json) · [Data sources, methods and licenses](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark/blob/main/DATA.md)
+
+## Inspiration
+
+Ben O’Mahony’s [Inside AI Models](https://www.oreilly.com/live-events/inside-ai-models-with-ben-omahony/0642572464646/0642572464639/) frames model choice around workload trade-offs. The timing protocol, four-objective Pareto comparison and sensitivity explorer are my independent, AI-assisted application of that idea. Research only. No clinical recommendation or course materials.

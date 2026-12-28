@@ -1,0 +1,14 @@
+{
+  "breastmnist/cnn": {
+    "source": 0.8349462365591397,
+    "external": 0.6613978390111936,
+    "units": 1064,
+    "weights_sha256": "ac97a7a969a64402afbb5dc102765b5e15bb2864e569bd068e8f87ffb0918af7"
+  },
+  "pneumoniamnist/cnn": {
+    "source": 0.9601084387906094,
+    "external": 0.5714444074936259,
+    "units": 190,
+    "weights_sha256": "81c56c7bec5eb6cf9512aa6de689bfcf0fa1cb41e81a6b88f143e0fc87b96503"
+  }
+}
