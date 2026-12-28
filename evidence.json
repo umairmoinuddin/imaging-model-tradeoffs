@@ -1,0 +1,350 @@
+{
+  "budget_ms": 0.35,
+  "models": {
+    "breastmnist/cnn": {
+      "100": {
+        "all_pass": false,
+        "pooled_ms": 0.36149,
+        "pooled_pass": false,
+        "violations": 5,
+        "windows_ms": [
+          0.353877,
+          0.356906,
+          0.369521,
+          0.359677,
+          0.354617
+        ]
+      },
+      "250": {
+        "all_pass": false,
+        "pooled_ms": 0.36149,
+        "pooled_pass": false,
+        "violations": 2,
+        "windows_ms": [
+          0.360115,
+          0.361802
+        ]
+      },
+      "50": {
+        "all_pass": false,
+        "pooled_ms": 0.36149,
+        "pooled_pass": false,
+        "violations": 7,
+        "windows_ms": [
+          0.342425,
+          0.353898,
+          0.348586,
+          0.363621,
+          0.366408,
+          0.376554,
+          0.360615,
+          0.354123,
+          0.348192,
+          0.356617
+        ]
+      }
+    },
+    "breastmnist/dense": {
+      "100": {
+        "all_pass": true,
+        "pooled_ms": 0.303343,
+        "pooled_pass": true,
+        "violations": 0,
+        "windows_ms": [
+          0.307321,
+          0.306321,
+          0.299852,
+          0.298067,
+          0.300981
+        ]
+      },
+      "250": {
+        "all_pass": true,
+        "pooled_ms": 0.303343,
+        "pooled_pass": true,
+        "violations": 0,
+        "windows_ms": [
+          0.305281,
+          0.299902
+        ]
+      },
+      "50": {
+        "all_pass": true,
+        "pooled_ms": 0.303343,
+        "pooled_pass": true,
+        "violations": 0,
+        "windows_ms": [
+          0.299483,
+          0.310798,
+          0.308279,
+          0.303018,
+          0.30053,
+          0.297637,
+          0.294154,
+          0.298317,
+          0.300994,
+          0.300594
+        ]
+      }
+    },
+    "breastmnist/mbconv": {
+      "100": {
+        "all_pass": true,
+        "pooled_ms": 0.249669,
+        "pooled_pass": true,
+        "violations": 0,
+        "windows_ms": [
+          0.251292,
+          0.24674,
+          0.246593,
+          0.259831,
+          0.249134
+        ]
+      },
+      "250": {
+        "all_pass": true,
+        "pooled_ms": 0.249669,
+        "pooled_pass": true,
+        "violations": 0,
+        "windows_ms": [
+          0.249148,
+          0.251358
+        ]
+      },
+      "50": {
+        "all_pass": true,
+        "pooled_ms": 0.249669,
+        "pooled_pass": true,
+        "violations": 0,
+        "windows_ms": [
+          0.24828,
+          0.252542,
+          0.248675,
+          0.240171,
+          0.247948,
+          0.245827,
+          0.242434,
+          0.264343,
+          0.256373,
+          0.247342
+        ]
+      }
+    },
+    "breastmnist/residual": {
+      "100": {
+        "all_pass": true,
+        "pooled_ms": 0.254133,
+        "pooled_pass": true,
+        "violations": 0,
+        "windows_ms": [
+          0.249361,
+          0.250745,
+          0.258619,
+          0.254754,
+          0.250927
+        ]
+      },
+      "250": {
+        "all_pass": true,
+        "pooled_ms": 0.254133,
+        "pooled_pass": true,
+        "violations": 0,
+        "windows_ms": [
+          0.249804,
+          0.254796
+        ]
+      },
+      "50": {
+        "all_pass": true,
+        "pooled_ms": 0.254133,
+        "pooled_pass": true,
+        "violations": 0,
+        "windows_ms": [
+          0.250769,
+          0.248534,
+          0.258725,
+          0.248319,
+          0.247315,
+          0.276405,
+          0.248542,
+          0.256629,
+          0.251986,
+          0.250057
+        ]
+      }
+    },
+    "pneumoniamnist/cnn": {
+      "100": {
+        "all_pass": false,
+        "pooled_ms": 0.428455,
+        "pooled_pass": false,
+        "violations": 5,
+        "windows_ms": [
+          0.911292,
+          0.355407,
+          0.396514,
+          0.3536,
+          0.374917
+        ]
+      },
+      "250": {
+        "all_pass": false,
+        "pooled_ms": 0.428455,
+        "pooled_pass": false,
+        "violations": 2,
+        "windows_ms": [
+          0.516487,
+          0.375334
+        ]
+      },
+      "50": {
+        "all_pass": false,
+        "pooled_ms": 0.428455,
+        "pooled_pass": false,
+        "violations": 8,
+        "windows_ms": [
+          0.994519,
+          0.427569,
+          0.356414,
+          0.354267,
+          0.35674,
+          0.44551,
+          0.348092,
+          0.355433,
+          0.376098,
+          0.349598
+        ]
+      }
+    },
+    "pneumoniamnist/dense": {
+      "100": {
+        "all_pass": false,
+        "pooled_ms": 0.342902,
+        "pooled_pass": true,
+        "violations": 1,
+        "windows_ms": [
+          0.680092,
+          0.313523,
+          0.313612,
+          0.30301,
+          0.308504
+        ]
+      },
+      "250": {
+        "all_pass": false,
+        "pooled_ms": 0.342902,
+        "pooled_pass": true,
+        "violations": 1,
+        "windows_ms": [
+          0.402945,
+          0.309569
+        ]
+      },
+      "50": {
+        "all_pass": false,
+        "pooled_ms": 0.342902,
+        "pooled_pass": true,
+        "violations": 2,
+        "windows_ms": [
+          1.207937,
+          0.37939,
+          0.307698,
+          0.313067,
+          0.301223,
+          0.333837,
+          0.298856,
+          0.304171,
+          0.309569,
+          0.294304
+        ]
+      }
+    },
+    "pneumoniamnist/mbconv": {
+      "100": {
+        "all_pass": false,
+        "pooled_ms": 0.264617,
+        "pooled_pass": true,
+        "violations": 1,
+        "windows_ms": [
+          0.633938,
+          0.26084,
+          0.250091,
+          0.251663,
+          0.260712
+        ]
+      },
+      "250": {
+        "all_pass": true,
+        "pooled_ms": 0.264617,
+        "pooled_pass": true,
+        "violations": 0,
+        "windows_ms": [
+          0.305637,
+          0.256892
+        ]
+      },
+      "50": {
+        "all_pass": false,
+        "pooled_ms": 0.264617,
+        "pooled_pass": true,
+        "violations": 1,
+        "windows_ms": [
+          0.758298,
+          0.29165,
+          0.257638,
+          0.261736,
+          0.241129,
+          0.25851,
+          0.252293,
+          0.25075,
+          0.260754,
+          0.248204
+        ]
+      }
+    },
+    "pneumoniamnist/residual": {
+      "100": {
+        "all_pass": false,
+        "pooled_ms": 0.274248,
+        "pooled_pass": true,
+        "violations": 1,
+        "windows_ms": [
+          0.704071,
+          0.247332,
+          0.248256,
+          0.255046,
+          0.253722
+        ]
+      },
+      "250": {
+        "all_pass": false,
+        "pooled_ms": 0.274248,
+        "pooled_pass": true,
+        "violations": 1,
+        "windows_ms": [
+          0.389281,
+          0.254285
+        ]
+      },
+      "50": {
+        "all_pass": false,
+        "pooled_ms": 0.274248,
+        "pooled_pass": true,
+        "violations": 1,
+        "windows_ms": [
+          0.930283,
+          0.262977,
+          0.242548,
+          0.257066,
+          0.246281,
+          0.247456,
+          0.256754,
+          0.248671,
+          0.257517,
+          0.245358
+        ]
+      }
+    }
+  },
+  "primary_window": 100
+}

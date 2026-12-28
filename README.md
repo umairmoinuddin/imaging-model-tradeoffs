@@ -23,6 +23,14 @@ Images by [Yang et al.](https://doi.org/10.1038/s41597-022-01721-8) from [Kerman
 
 **[Download the offline explorer](https://github.com/umairmoinuddin/imaging-model-tradeoffs/raw/refs/heads/main/explorer.html)** and open it locally. Change the dataset, latency ceiling and hypothetical hourly CPU price. The chart and explorer use aggregate measurements. No uploads or external service calls.
 
+## Does a passing p95 hide a slow window?
+
+Three chest models fit the 0.35 ms budget across 500 measurements each. **None fit in every consecutive window of 100.** I’d repeat the run on the target machine before selecting a model. This tests runtime variability only.
+
+[![Three of four chest models passed pooled p95, zero passed all five windows.](finding.svg)](RESEARCH.md)
+
+[Source code](evidence.py) · [Results](evidence.json) · [Regression tests](test_evidence.py) · [Reproduce the experiment](RESEARCH.md)
+
 ## What I measured
 
 I reused the architecture definitions, trained weights, dataset loader and prior three-seed results from [my medical imaging benchmark](https://github.com/umairmoinuddin/medical-imaging-inference-benchmark/tree/00e43befa95fce4129e2d76a3f7664f652509157). For each task, I timed the four seed-42 checkpoints in randomized order on one CPU thread, with batch size one. I excluded 50 warmups per model and saved 500 observations per combination. Input images were preloaded. Latencies exclude loading, preprocessing, network traffic and queuing. They measure the local machine, not Snowflake serving performance.

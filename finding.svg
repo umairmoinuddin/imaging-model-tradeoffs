@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 342">
+<rect width="940" height="342" rx="20" fill="#0c192d"/>
+<g fill="#f6faff" font-family="Arial,sans-serif">
+<text x="38" y="60" font-size="38" font-weight="bold">Chest models within 0.35 ms</text>
+<text x="38" y="104" font-size="27" fill="#b5c7df">Qualifying models / one recorded CPU run</text>
+<text x="38" y="170" font-size="28">Pooled p95</text>
+<rect x="305" y="147" width="442" height="24" fill="#253953" rx="6"/>
+<rect x="305" y="147" width="331.50" height="24" fill="#ffac7d" rx="6"/>
+<text x="780" y="170" font-size="30" fill="#ffac7d">3 / 4</text>
+<text x="38" y="264" font-size="28">All five windows</text>
+<rect x="305" y="241" width="442" height="24" fill="#253953" rx="6"/>
+<rect x="305" y="241" width="0.00" height="24" fill="#60e4c1" rx="6"/>
+<text x="780" y="264" font-size="30" fill="#60e4c1">0 / 4</text>
+</g></svg>
