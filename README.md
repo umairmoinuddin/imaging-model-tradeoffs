@@ -23,6 +23,14 @@ Images by [Yang et al.](https://doi.org/10.1038/s41597-022-01721-8) from [Kerman
 
 **[Download the offline explorer](https://github.com/umairmoinuddin/imaging-model-tradeoffs/raw/refs/heads/main/explorer.html)** and open it locally. Change the dataset, latency ceiling and hypothetical hourly CPU price. The chart and explorer use aggregate measurements. No uploads or external service calls.
 
+## My engineering decisions
+
+- **Design** — I designed a model comparison that weighs ranking quality against a 0.35 ms CPU inference budget.
+- **Implementation** — I implemented the [timing experiment](measure.py) and checked latency across five consecutive windows of 100 measurements.
+- **AI assistance** — I used AI to help develop the timing protocol and interactive comparison.
+- **What failed** — Three chest models met the pooled p95 budget. [None met it in every window](RESEARCH.md).
+- **Before production** — I’d repeat the benchmark on target hardware under concurrent load and include preprocessing and queue time. This remains a research comparison.
+
 ## Does a passing p95 hide a slow window?
 
 Three chest models fit the 0.35 ms budget across 500 measurements each. **None fit in every consecutive window of 100.** I’d repeat the run on the target machine before selecting a model. This tests runtime variability only.
