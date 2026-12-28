@@ -1,0 +1,110 @@
+{
+  "machine": "arm64",
+  "torch": "2.16.0",
+  "threads": 1,
+  "warmups": 20,
+  "repetitions": 200,
+  "seed": 42,
+  "results": {
+    "breastmnist": {
+      "baseline": {
+        "batch": 1,
+        "images": 133,
+        "auc": 0.8349462365591397,
+        "max_probability_delta": 0.0,
+        "images_per_second": 2753.32,
+        "batch_ms": {
+          "50": 0.35958,
+          "95": 0.41527,
+          "99": 0.47373
+        }
+      },
+      "fused": {
+        "batch": 1,
+        "images": 133,
+        "auc": 0.8349462365591397,
+        "max_probability_delta": 4.76837158203125e-07,
+        "images_per_second": 2936.3,
+        "batch_ms": {
+          "50": 0.33406,
+          "95": 0.37727,
+          "99": 0.45902
+        }
+      },
+      "batch8": {
+        "batch": 8,
+        "images": 133,
+        "auc": 0.8349462365591397,
+        "max_probability_delta": 4.76837158203125e-07,
+        "images_per_second": 3339.78,
+        "batch_ms": {
+          "50": 2.35331,
+          "95": 2.71362,
+          "99": 2.93691
+        }
+      },
+      "int8_head": {
+        "batch": 8,
+        "images": 133,
+        "auc": 0.8349462365591397,
+        "max_probability_delta": 0.0017643868923187256,
+        "images_per_second": 3330.62,
+        "batch_ms": {
+          "50": 2.37642,
+          "95": 2.60944,
+          "99": 2.88989
+        }
+      }
+    },
+    "pneumoniamnist": {
+      "baseline": {
+        "batch": 1,
+        "images": 621,
+        "auc": 0.9601084387906094,
+        "max_probability_delta": 0.0,
+        "images_per_second": 2577.34,
+        "batch_ms": {
+          "50": 0.37731,
+          "95": 0.46572,
+          "99": 0.52723
+        }
+      },
+      "fused": {
+        "batch": 1,
+        "images": 621,
+        "auc": 0.9601084387906094,
+        "max_probability_delta": 4.172325134277344e-07,
+        "images_per_second": 2810.49,
+        "batch_ms": {
+          "50": 0.34396,
+          "95": 0.43879,
+          "99": 0.49861
+        }
+      },
+      "batch8": {
+        "batch": 8,
+        "images": 621,
+        "auc": 0.9601084387906094,
+        "max_probability_delta": 3.5762786865234375e-07,
+        "images_per_second": 3271.63,
+        "batch_ms": {
+          "50": 2.4024,
+          "95": 2.71497,
+          "99": 3.00178
+        }
+      },
+      "int8_head": {
+        "batch": 8,
+        "images": 621,
+        "auc": 0.9600863534972062,
+        "max_probability_delta": 0.004970818758010864,
+        "images_per_second": 3206.35,
+        "batch_ms": {
+          "50": 2.45529,
+          "95": 2.91174,
+          "99": 3.3981
+        }
+      }
+    }
+  }
+}

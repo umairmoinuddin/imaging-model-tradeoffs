@@ -41,3 +41,22 @@ Keep new measurements separate until you verify dataset, weights and software ve
 ## Inspiration
 
 Ben O’Mahony’s [Inside AI Models](https://www.oreilly.com/live-events/inside-ai-models-with-ben-omahony/0642572464646/0642572464639/) frames model choice around workload trade-offs. The timing protocol, four-objective Pareto comparison and sensitivity explorer are my independent, AI-assisted application of that idea. Research only. No clinical recommendation or course materials.
+
+## When faster throughput means a longer wait
+
+On the same seed-42 chest checkpoint, I randomized execution order and collected 200 timed batches per mode after 20 warmups on one ARM64 CPU thread. [The results](optimized.json) include p50, p95 and p99 batch times plus the largest absolute probability change on each screened split.
+
+| Variant | Batch | Images/s | Batch p95 ms | Chest AUROC |
+|---|---:|---:|---:|---:|
+| Original | 1 | 2,577 | 0.466 | 0.96011 |
+| Fused convolution and batch normalization | 1 | 2,810 | 0.439 | 0.96011 |
+| Fused | 8 | 3,272 | 2.715 | 0.96011 |
+| Fused with INT8 linear head | 8 | 3,206 | 2.912 | 0.96009 |
+
+For a batch job I would test the fused batch of eight next. For individual interactive requests I would start with fused batch one. Quantizing the final linear layer alone slowed batch eight on this run. The convolution layers stayed in floating point. The earlier explorer uses a separate timing run.
+
+Use `python evaluation.py` to check saved observations against illustrative engineering tolerances of 0.001 AUROC and 0.01 maximum probability change. External validation remains a separate concern. No optimized checkpoint has been clinically validated.
+
+To reproduce in the original benchmark environment, run `python optimize.py ../medical-imaging-inference-benchmark ../medical-imaging-inference-benchmark/runs/screened_v3 > new-results.json`. Use the same trained checkpoints and screened test CSVs. Checkpoint hashes must match. The experimental path uses PyTorch 2.16.0, QNNPACK and the deprecated eager quantization API. This runtime warned that QNNPACK ignores reduce_range. Recheck numerics when changing backends.
+
+[Compare the five project evaluations and remaining gaps](https://github.com/umairmoinuddin/applied-ai-evaluation-platform).
