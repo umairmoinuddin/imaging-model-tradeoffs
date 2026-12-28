@@ -1,6 +1,7 @@
 """Rebuild the offline explorer and Snowflake query from aggregate research data."""
 
 import csv
+import math
 import json
 from pathlib import Path
 
@@ -39,7 +40,7 @@ def rows():
                     dataset=r["dataset"],
                     model=r["architecture"],
                     p95=t["p95_ms"],
-                    mean=sum(t["samples_ms"]) / len(t["samples_ms"]),
+                    mean=math.fsum(t["samples_ms"]) / len(t["samples_ms"]),
                     parameters=t["parameters"],
                     evidence=evidence(key, t, ext),
                     **{
