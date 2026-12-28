@@ -1,5 +1,11 @@
 # Choosing an imaging model under a latency budget
 
+[Explore model latency and quality](https://umairmoinuddin.github.io/imaging-model-tradeoffs/) · [Project walkthroughs](https://github.com/umairmoinuddin/umairmoinuddin/blob/main/PROJECTS.md)
+
+**Model evaluation · Inference benchmarking · Latency budgets**
+
+Adjust the latency budget to compare measured CPU performance and model quality. The explorer uses recorded aggregate results for research only.
+
 Which model would I investigate next if I had 0.35 ms for a CPU forward pass? On this machine the chest X-ray CNN had the highest mean AUROC, but its 95th-percentile runtime exceeded that budget. Three alternatives fit. None has enough evidence here for clinical use.
 
 | Chest X-ray · PneumoniaMNIST | Breast ultrasound · BreastMNIST |
